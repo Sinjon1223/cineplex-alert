@@ -1,4 +1,5 @@
 import os
+import cloudscraper
 import requests
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
@@ -6,19 +7,15 @@ CHAT_ID = os.environ["CHAT_ID"]
 MOVIE_NAME = "doomsday"
 TARGET_URL = "https://ticket.cineplexbd.com"
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9"
-}
-
 def send_alert(message):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {"chat_id": CHAT_ID, "text": message}
     requests.post(url, data=payload, timeout=10)
 
+scraper = cloudscraper.create_scraper(browser={'browser': 'chrome', 'platform': 'windows', 'desktop': True})
+
 try:
-    response = requests.get(TARGET_URL, headers=HEADERS, timeout=15)
+    response = scraper.get(TARGET_URL, timeout=15)
     if response.status_code == 200:
         if MOVIE_NAME.lower() in response.text.lower():
             send_alert(f"টিকেট চলে আসছে!\nমুভি: Avengers: Doomsday\nলিংক: {TARGET_URL}")
