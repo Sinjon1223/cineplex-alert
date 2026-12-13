@@ -1,8 +1,8 @@
 import os
 import requests
 
-BOT_TOKEN = os.environ["9100279161:AAHBn125PakH1RbJufKhZPQfENETvR0cevU"]
-CHAT_ID = os.environ["8826200383"]
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+CHAT_ID = os.environ["CHAT_ID"]
 MOVIE_NAME = "doomsday"
 TARGET_URL = "https://ticket.cineplexbd.com"
 
